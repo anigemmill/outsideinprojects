@@ -12,12 +12,12 @@ so existing references still resolve. This is milestone M2a in Command Centre's 
 | 2 | **Verified token behaviour and shared token verifier** (A2 step 3, A5 part) | OAuth server on in `accounts-dev` (**approval**), test client, real tokens captured and recorded, shared verifier in the foundation package | Every row of `security-review.md` §1 and §6 is Verified | Not started |
 | 3 | **Core account schema** (A3 part) | Profiles, platform staff, products table, audit events, restricted runtime role; Data API exposure decided | Isolation and privilege tests pass | Proposed (`schema-proposal.md`) |
 | 4 | **Organisations and memberships** (A3) | Organisations, memberships, last-owner rule, invitations | An owner invites a teammate who joins; isolation tests pass | Not started |
-| 5 | **Product registry, entitlements and events** (A4, A6) | Products and clients per environment, product access, staff-assigned subscriptions, entitlements; **outbox, signed delivery, ordering, retries, reconciliation, revocation events** | A removed member is blocked in a test product within a minute; a dropped event is repaired | Not started |
-| 6 | **Account UI and product launcher** (A7) | Organisation choice, launcher, members and invitations pages, shared product switcher | Works in light and dark, keyboard and screen reader | Not started |
+| 5 | **Product registry, entitlements and events** (A4, A6) | Products and clients per environment, product access, staff-assigned subscriptions (testing, pilots, custom deals), entitlements including `seats = 1`; **outbox, signed delivery, ordering, retries, reconciliation, revocation events** | A removed member is blocked in a test product within a minute; a dropped event is repaired | Not started |
+| 6 | **Account UI and product launcher** (A7) | Organisation choice, launcher, members page (invitations hidden while `seats = 1`), shared product switcher listing all products with "Add to your plan" for unsubscribed ones | Works in light and dark, keyboard and screen reader | Not started |
 | 7 | **Command Centre integration** (Command Centre M2b) | `integrations/command-centre.md` | Exit criteria there met in development | Plan ready; local-issuer part can start after step 2 |
 | 8 | **Reel Deal: preparation now, integration after 7** | `integrations/reel-deal.md` | Reel Deal signs in through the account service in development | Preparation applies now (D4) |
 | 9 | **Findable migration** | `integrations/findable-migration.md`: A address move, B `app.theoutsidein.nz` handover, C shared sign-in | Each phase validated in production | Plan ready; nothing executed |
-| 10 | **Billing and commercial account management** (A9) | Stripe in the account service, Findable's billing rules | Test-mode changes flow to entitlements in each product | Not started |
+| 10 | **Billing and commercial account management** (A9) | Self sign-up with card payment: Stripe Checkout, customer portal, webhooks, Findable's billing rules | A new business signs up, pays by card in test mode and opens the product it bought; a cancelled or failed payment flows to entitlements in each product | Not started. **Moved earlier (14 Dec 2026): required before step 9** |
 | — | Platform staff and support access (A8) | Time-limited, audited support sessions | Needed before Findable phase C (Findable's support view moves here) | Not started |
 
 ### Dependency review of the order
@@ -37,8 +37,10 @@ so existing references still resolve. This is milestone M2a in Command Centre's 
    of the account service technically, so it can be rehearsed early and executed when phase B is near.
 6. **Platform staff (A8) must precede Findable phase C**, because Findable's staff accounts become
    platform staff and its support view moves here.
-7. **Billing (10) stays last**, on one condition: Findable must not start live billing on its own Stripe
-   before then, or billing becomes a second migration.
+7. **Billing (10) comes before the Findable migration (9)** (revised 14 Dec 2026). Customers sign up
+   and pay by card themselves, so no product can open customer sign-in through this service without
+   it. Build it after step 7 (or alongside, once step 5 exists). Findable must still not start live
+   billing on its own Stripe before then, or billing becomes a second migration.
 
 ## Previous "then" list (superseded by steps 7–9 above)
 

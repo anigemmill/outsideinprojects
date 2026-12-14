@@ -15,10 +15,15 @@ model; where the two differ, `identity-architecture.md` and `decisions.md` win.
 
 1. They create **one Outside In account** (email, Google or Microsoft) and an organisation, on the
    Outside In account app (proposed at `app.theoutsidein.nz`).
-2. They subscribe the organisation to one or more products: Command Centre, Findable, Reel Deal.
-3. A **product switcher** in every product's top bar lists the organisation's products. Subscribed
-   products open straight away, with no second sign-in. Unsubscribed ones show "Add to your plan".
-4. Teammates are invited once, to the organisation, and given access per product.
+2. They sign up themselves and subscribe the organisation to one or more products (Command Centre,
+   Findable, Reel Deal), paying by card (Stripe Checkout). They manage card, plan and cancellation
+   themselves (decided 14 Dec 2026).
+3. A **product switcher** in every product's top bar, and the launcher after sign-in, list all the
+   products. Subscribed products open straight away, with no second sign-in. Unsubscribed ones show
+   "Add to your plan" and are never hidden (decided 14 Dec 2026).
+4. **One seat per business** (decided 14 Dec 2026): the organisation has one sign-in, usable on any
+   number of devices at once. The seat limit is an entitlement, so more seats can be sold later; then
+   teammates are invited once, to the organisation, and given access per product.
 5. Billing is one place: one customer, one invoice, a line per product (resolves open question 7).
 
 ## 2. Architecture

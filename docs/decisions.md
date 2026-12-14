@@ -164,3 +164,29 @@ and the hostname table: `identity-architecture.md` §12.
   17 Nov recommendation of a separate development organisation still stands as the stronger option.
 - Re-verified on the new project: issuer, ES256 signing key, grant types, OAuth server off, and the
   full ID-token algorithm list (`RS256`, `HS256`, `ES256`), which confirms finding F4.
+
+## 2026-12-14: product switcher, one seat per business, self sign-up with card payment (owner decisions)
+
+- **Products not on the plan show as "Add to your plan".** A business may have one, two or all three
+  products. The launcher and every product's switcher list all three; products on the plan open
+  straight away, the others show "Add to your plan" and link to billing in the account app. They are
+  never hidden. Having a product in the switcher is not access: each product still refuses a business
+  without an active subscription to it (`spec.md` §6), so typing a product's address doesn't get in.
+- **One seat per business, any number of devices.** An organisation is a business with one sign-in
+  (its owner, who is also the billing contact). That sign-in can be active on several devices at once;
+  "sign out everywhere" ends them all. The seat limit is an entitlement (`seats = 1`), so extra seats
+  can be sold later without a schema change. Invitations stay in the design but are not offered to
+  customers while the limit is 1.
+- **Self sign-up and card payment.** Customers create their own account, choose products and pay by
+  card (Stripe Checkout), and manage their card, plan and cancellation themselves (Stripe customer
+  portal). Stripe webhooks change subscriptions and entitlements; nothing is switched on until Stripe
+  confirms payment (billing rules above). Staff-assigned subscriptions remain for testing, pilots and
+  custom deals.
+- **Plan changes:** self-serve checkout is no longer last. It is required before any product opens
+  customer sign-in through this service, so billing (step 10) moves ahead of the Findable migration
+  (`plan.md`).
+- **Open [DECIDE]:** Findable today lets one business have several logins (`UserBusiness`). Before its
+  migration, decide what happens to a business with more than one login: keep the extra logins as
+  extra seats, or merge them into one.
+- **Website:** Findable's pages say accounts are invitation-only with no sign-up page. That copy, and
+  the plan buttons, change when self sign-up opens (`anigemmill/outside-in-website`).
