@@ -260,9 +260,10 @@ not a code change in the other products.
 
 1. Create an Outside In account on `app.theoutsidein.nz` (or arrive from a product page, which links
    there with the product as a hint).
-2. Create an organisation, or accept an invitation to one.
-3. See the organisation's products in the launcher.
-4. Subscribe the organisation to one product or a bundle (billing in the account app, A9).
+2. Create an organisation (the business; one seat, any number of devices: `decisions.md`, 14 Dec 2026).
+3. See all products in the launcher: subscribed ones open, the others show "Add to your plan".
+4. Subscribe the organisation to one product or a bundle and pay by card (self-serve Stripe Checkout
+   in the account app, A9).
 5. Open any subscribed product; move between them with the product switcher, without signing in again.
 6. Every product recognises the same person and organisation (same ids everywhere).
 7. Each product checks its own permissions and entitlements on every request.
